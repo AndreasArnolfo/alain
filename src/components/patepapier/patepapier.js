@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { getDatabase, ref, onValue } from "firebase/database";
+import { getDatabase, ref, get } from "firebase/database";
 import Card from '../card/card';
 import Banner from '../banner/banner';
 
@@ -10,8 +10,9 @@ const Patepapier = () => {
   useEffect(() => {
     const articlesRef = ref(db, 'articles/Pâte à papier/');
 
-    onValue(articlesRef, (snapshot) => {
+    get(articlesRef).then((snapshot) => {
       const data = snapshot.val();
+      if (!data) return;
 
       const articlesList = Object.values(data).map((article) => ({
         title: article.title,
@@ -21,7 +22,6 @@ const Patepapier = () => {
         dimensions: article.dimensions
       }));
 
-      //ordonner les articles par nombre dans subtitle
       const sortArticle = articlesList.sort((a, b) => {
         const aNumber = b.subtitle.match(/\d+$/);
         const bNumber = a.subtitle.match(/\d+$/);
@@ -29,7 +29,6 @@ const Patepapier = () => {
       });
 
       setArticles(sortArticle);
-
     });
   }, []);
 

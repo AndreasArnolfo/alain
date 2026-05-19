@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
-import { getDatabase, ref, onValue } from 'firebase/database';
+import { getDatabase, ref, get } from 'firebase/database';
 import Banner from '../banner/banner';
 import Card from '../card/card';
 
@@ -12,8 +12,9 @@ const Peinturesurpapier = (props) => {
    useEffect(() => {
       const articlesRef = ref(db, 'articles/Peintures sur papier/');
 
-      onValue(articlesRef, (snapshot) => {
+      get(articlesRef).then((snapshot) => {
          const data = snapshot.val();
+         if (!data) return;
 
          const articlesList = Object.values(data).map((article) => ({
             title: article.title,

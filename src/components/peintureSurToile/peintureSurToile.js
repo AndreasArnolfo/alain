@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { getDatabase, ref, onValue } from 'firebase/database';
+import { getDatabase, ref, get } from 'firebase/database';
 import Banner from '../banner/banner';
 import Card from '../card/card';
 
@@ -12,9 +12,9 @@ const Aquarelles = (props) => {
   useEffect(() => {
     const articlesRef = ref(db, 'articles/Peinture sur Toile/');
 
-    onValue(articlesRef, (snapshot) => {
+    get(articlesRef).then((snapshot) => {
       const data = snapshot.val();
-      // i need to filter the data to only get the ones with type === 'Pâte à papier'
+      if (!data) return;
 
       const articlesList = Object.values(data).map((article) => ({
         title: article.title,
@@ -24,7 +24,6 @@ const Aquarelles = (props) => {
         description: article.description,
         dimensions: article.dimensions
       }));
-
 
       setArticles(articlesList);
     });

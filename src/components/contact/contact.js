@@ -10,7 +10,7 @@ const Contact = () => {
       <div className="card p-10 flex-col justify-around items-center  w-full m-auto mt-10 md:flex-row ">
         <div className="flex flex-col gap-5">
           <h1 className="myFont text-5xl font-bold ">Email</h1>
-          <a href="mailto:san@antonio.net" className="text-2xl link">alainlamyartiste@orange.fr</a>
+          <a href="mailto:alainlamyartiste@orange.fr" className="text-2xl link">alainlamyartiste@orange.fr</a>
         </div>
         <div className="flex flex-col gap-5 mt-10 md:mt-0">
           <h1 className="myFont text-5xl font-bold">Téléphone</h1>

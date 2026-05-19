@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import PropTypes from "prop-types";
-import { getDatabase, ref, onValue } from "firebase/database";
+import { getDatabase, ref, get } from "firebase/database";
 import Banner from "../banner/banner";
 import Card from "../card/card";
 
@@ -11,8 +11,9 @@ const Ateliers = () => {
   useEffect(() => {
     const articlesRef = ref(db, "articles/ateliers/");
 
-    onValue(articlesRef, (snapshot) => {
+    get(articlesRef).then((snapshot) => {
       const data = snapshot.val();
+      if (!data) return;
 
       const articlesList = Object.values(data).map((article) => ({
         title: article.title,
@@ -22,7 +23,6 @@ const Ateliers = () => {
         dimensions: article.dimensions,
       }));
 
-      //ordonner les articles par nombre a la fin du titre
       const sortArticle = articlesList.sort((a, b) => {
         const aNumber = b.subtitle.match(/\d+$/);
         const bNumber = a.subtitle.match(/\d+$/);

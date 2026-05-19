@@ -15,9 +15,6 @@ const Delete = () => {
   } = useForm();
   //get title from form
   const onSubmit = (data) => {
-    console.log(data);
-    //delete item from firebase
-    remove(ref(db, `articles/${data.type}/undefined${data.title}`));
     remove(ref(db, `articles/${data.type}/${data.title}`));
   }; 
   return (

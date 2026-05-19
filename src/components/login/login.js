@@ -43,7 +43,7 @@ const Login = () => {
             <label className="label">
               <span className="label-text">Mot de passe</span>
             </label>
-            <input type="text" placeholder="Mot de passe" className="input input-bordered" {...register("password")} />
+            <input type="password" placeholder="Mot de passe" className="input input-bordered" {...register("password")} />
           </div>
           <div className="form-control mt-6">
             <button type="submit" className="btn btn-primary">Se Connecter</button>

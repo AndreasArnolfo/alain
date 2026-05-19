@@ -1,34 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import './card.css';
-import { getStorage, ref, getDownloadURL } from "firebase/storage";
 import { motion, useDomEvent } from "framer-motion";
 
-
-/**
- * Returns a card component with a dynamic image and text content.
- * @param {object} props - The props object.
- * @param {string} props.data.image - The image URL for the card.
- * @param {string} props.data.title - The title for the card.
- * @param {string} props.data.subtitle - The subtitle for the card.
- * @param {string} props.data.dimensions - The dimensions for the card.
- * @param {string} props.data.description - The description for the card.
- * @returns {JSX.Element} A card component.
- */
 const Card = (props) => {
-  const [imageUrl, setImageUrl] = useState("");
-  const storage = getStorage();
-  const imageRef = ref(storage, props.data.image);
+  const imageUrl = props.data.image + "?alt=media";
   const id = imageUrl.match(/(?<=o\/)(.*?)(?=\?)/);
-
-
-  useEffect(() => {
-    getDownloadURL(imageRef).then((url) => {
-      setImageUrl(url);
-    }).catch((error) => {
-      console.log(error);
-    });
-  }, []);
-  // if url of the site contain ateliers dont show card !
 
 
   const myTitle = props.data.title;

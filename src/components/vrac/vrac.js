@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { getDatabase, ref, onValue } from 'firebase/database';
+import { getDatabase, ref, get } from 'firebase/database';
 import Banner from '../banner/banner';
 import Card from '../card/card';
 
@@ -10,8 +10,9 @@ const Vrac = () => {
    useEffect(() => {
       const articlesRef = ref(db, 'articles/Photos en vrac/');
 
-      onValue(articlesRef, (snapshot) => {
+      get(articlesRef).then((snapshot) => {
          const data = snapshot.val();
+         if (!data) return;
 
          const articlesList = Object.values(data).map((article) => ({
             title: article.title,
@@ -21,7 +22,6 @@ const Vrac = () => {
             dimensions: article.dimensions
          }));
 
-         //ordonner les articles par nombre a la fin du titre
          const sortArticle = articlesList.sort((a, b) => {
             const aNumber = b.title.match(/\d+$/);
             const bNumber = a.title.match(/\d+$/);
